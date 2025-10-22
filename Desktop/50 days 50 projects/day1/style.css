@@ -1,0 +1,106 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, #141e30, #243b55);
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+.title {
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.container {
+  display: flex;
+  width: 90vw;
+  max-width: 1300px;
+  transition: all 0.5s ease;
+}
+
+.panel {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 70vh;
+  border-radius: 30px;
+  color: #fff;
+  cursor: pointer;
+  flex: 0.5;
+  margin: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.8s ease-in-out;
+  filter: brightness(0.7);
+}
+
+.panel:hover {
+  transform: scale(1.03);
+  filter: brightness(0.9);
+}
+
+.panel.active {
+  flex: 5;
+  filter: brightness(1);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  transition: all 0.5s ease;
+  opacity: 0;
+}
+
+.panel.active .overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.overlay h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #ffd166;
+  text-shadow: 0 0 10px rgba(0,0,0,0.7);
+}
+
+.overlay p {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #eee;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 95vw;
+  }
+  .panel {
+    height: 50vh;
+  }
+  .panel.active {
+    flex: 1.5;
+  }
+  .overlay h3 {
+    font-size: 1.4rem;
+  }
+}
